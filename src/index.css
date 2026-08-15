@@ -15,14 +15,20 @@
 }
 
 [data-theme="dark"] {
-  --bg:#1C1A17; --surface:#25221E; --surface-2:#2E2A24; --text:#F6F1E7;
-  --text-muted:#A99F8C; --border:#3A352E; --accent:#2BA6A4; --accent-ink:#0E7C7B;
+  --bg:#141311; --surface:#211E1A; --surface-2:#2A2621; --text:#F6F1E7;
+  --text-muted:#A99F8C; --border:#3A352E; --accent:#25D6C4; --accent-ink:#0E7C7B;
   --motif: rgba(194,168,120,0.10);
+  --glass: rgba(33,30,26,0.55);
+  --glow: 0 0 26px rgba(37,214,196,0.22);
+  --grid-line: rgba(37,214,196,0.05);
 }
 [data-theme="light"] {
   --bg:#F6F1E7; --surface:#FFFFFF; --surface-2:#E7DCC6; --text:#1C1A17;
   --text-muted:#6B6457; --border:#DAD0BC; --accent:#0E7C7B; --accent-ink:#0E7C7B;
   --motif: rgba(107,79,51,0.08);
+  --glass: rgba(255,255,255,0.72);
+  --glow: 0 8px 30px rgba(14,124,123,0.14);
+  --grid-line: rgba(14,124,123,0.045);
 }
 
 *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
@@ -248,4 +254,60 @@ footer { border-top:1px solid var(--border); padding:var(--sp-7) 0 var(--sp-5); 
   .nav-toggle { display:flex; z-index:1001; }
   .section { padding:var(--sp-8) 0; }
 }
+/* ══════════════════════════════════════════════
+   FUTURISTIC TECH LAYER (conservation-tech premium)
+══════════════════════════════════════════════ */
+
+/* Glassmorphism on cards + soft accent glow on hover */
+.do-card, .skill-group, .rec-col, .tl-card, .case-card, .pub-item, .edu-card, #contact form {
+  background:var(--glass);
+  backdrop-filter:blur(12px) saturate(1.1);
+  -webkit-backdrop-filter:blur(12px) saturate(1.1);
+}
+.do-card:hover, .skill-group:hover, .case-card:hover, .tl-card:hover, .rec-col:hover {
+  box-shadow:var(--glow), 0 14px 40px rgba(0,0,0,.22);
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--border));
+}
+
+/* Accent glow on key elements (dark mode reads as high-tech) */
+.hero h1 .ink { text-shadow:var(--glow); }
+[data-theme="dark"] .btn-primary { box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent), var(--glow); }
+[data-theme="dark"] .proof-num { text-shadow:var(--glow); }
+[data-theme="dark"] .nav-logo span { text-shadow:var(--glow); }
+
+/* Hero: tech grid + radial accent glow behind content */
+#hero::before {
+  content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 78%);
+}
+#hero::after {
+  content:''; position:absolute; z-index:0; pointer-events:none;
+  width:640px; height:640px; left:-140px; top:8%;
+  background:radial-gradient(circle, color-mix(in srgb,var(--accent) 16%,transparent), transparent 70%);
+  filter:blur(30px);
+}
+
+/* Terminal-style contact form */
+#contact form { position:relative; padding-top:calc(var(--sp-6) + 30px); }
+#contact form::before {
+  content:'● ● ●   contact.sh'; position:absolute; top:0; left:0; right:0;
+  height:34px; display:flex; align-items:center; gap:6px; padding:0 var(--sp-4);
+  font-family:var(--font-mono); font-size:.7rem; letter-spacing:.14em; color:var(--text-muted);
+  background:color-mix(in srgb,var(--surface-2) 70%,transparent);
+  border-bottom:1px solid var(--border); border-radius:var(--radius) var(--radius) 0 0;
+}
+#contact .fg label::before { content:'> '; color:var(--accent); }
+#contact .fg input, #contact .fg textarea { font-family:var(--font-mono); font-size:.9rem; }
+#contact .fg input:focus, #contact .fg textarea:focus { box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent), var(--glow); }
+
+/* Scroll-reveal (safe: only activates once JS adds .reveal-ready to <html>) */
+.reveal-ready [data-reveal] { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.reveal-ready [data-reveal].is-in { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) { .reveal-ready [data-reveal] { opacity:1 !important; transform:none !important; } }
+
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }

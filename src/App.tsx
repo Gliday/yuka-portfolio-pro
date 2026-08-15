@@ -431,7 +431,7 @@ function Contact() {
           <div>
             <div className="contact-detail"><span className="ci">✉</span><div><span className="cl">Email</span><br /><a href="mailto:glidayyuka@gmail.com">glidayyuka@gmail.com</a></div></div>
             <div className="contact-detail"><span className="ci">✆</span><div><span className="cl">Phone</span><br /><span className="cv">+254 718 660 277</span></div></div>
-            <div className="contact-detail"><span className="ci">⚲</span><div><span className="cl">Location</span><br /><span className="cv">Voi, Kenya · East Africa</span></div></div>
+            <div className="contact-detail"><span className="ci">⚲</span><div><span className="cl">Location</span><br /><span className="cv">Nairobi / Tsavo, Kenya</span></div></div>
             <div className="contact-socials">
               <a className="social-link" href="https://www.linkedin.com/in/glidayyuka5a7a14169/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a className="social-link" href="https://orcid.org/0000-0002-4784-4345" target="_blank" rel="noopener noreferrer">ORCID</a>
@@ -479,6 +479,30 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  /* Scroll-reveal: fade + rise cards/headers as they enter view.
+     Safe — only activates once JS marks <html> reveal-ready, so no-JS keeps content visible. */
+  useEffect(() => {
+    const sel = '.section-title, .section-intro, .do-card, .case-card, .skill-group, .tl-item, .rec-col, .pub-item, .proof-item'
+    const els = Array.from(document.querySelectorAll<HTMLElement>(sel))
+    if (!els.length) return
+    document.documentElement.classList.add('reveal-ready')
+    els.forEach(el => {
+      el.setAttribute('data-reveal', '')
+      const parent = el.parentElement
+      if (parent) {
+        const idx = Array.from(parent.children).indexOf(el)
+        el.style.transitionDelay = `${Math.min(idx, 6) * 70}ms`
+      }
+    })
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target) }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+    els.forEach(el => obs.observe(el))
+    return () => obs.disconnect()
+  }, [])
 
   return (
     <>

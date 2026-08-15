@@ -20,7 +20,7 @@ export interface CaseStudy {
 export const CASES: CaseStudy[] = [
   {
     slug: 'aerial', cat: 'Conservation Tech', color1: '#1a4731', color2: '#0E7C7B', emoji: '🛰️',
-    meta: 'Lead · Save the Elephants · Voi, Kenya · Mar 2024–Present',
+    meta: 'Lead · Save the Elephants · Nairobi / Tsavo, Kenya · Mar 2024–Present',
     title: 'Aerial Survey Modernisation at Save the Elephants',
     oneLiner: "Leading East Africa's shift from manual aerial wildlife counts to a TB-scale, camera-based imagery pipeline built for machine-assisted census.",
     tags: ['Aerial Survey', 'Machine Learning', 'Computer Vision', 'Data Pipeline', 'QA/QC', 'OCC'],
