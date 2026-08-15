@@ -4,6 +4,7 @@ export interface CaseStudy {
   color1: string
   color2: string
   emoji: string
+  image?: string   // optional real photo (e.g. '/aerial.jpg' in public/) — overrides the SVG illustration
   meta: string
   title: string
   oneLiner: string

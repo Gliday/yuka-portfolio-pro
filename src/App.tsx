@@ -178,15 +178,148 @@ function Services() {
 }
 
 /* ════════════ WORK ════════════ */
+/* Detailed inline-SVG illustration per case study (self-contained, theme-aware).
+   To use a real photo instead: add `image: '/your-photo.jpg'` to a case in data.ts. */
+function caseArt(slug: string, accent: string) {
+  const W = 'rgba(255,255,255,0.85)', Wm = 'rgba(255,255,255,0.5)', Wf = 'rgba(255,255,255,0.14)'
+  switch (slug) {
+    /* Aerial census: top-down imagery tile, animal blobs, AI detection boxes, drone, scan line */
+    case 'aerial':
+      return (
+        <>
+          <g stroke={Wf} strokeWidth="1">
+            <line x1="0" y1="45" x2="400" y2="45" /><line x1="0" y1="90" x2="400" y2="90" />
+            <line x1="0" y1="135" x2="400" y2="135" /><line x1="0" y1="180" x2="400" y2="180" />
+            <line x1="100" y1="0" x2="100" y2="225" /><line x1="200" y1="0" x2="200" y2="225" /><line x1="300" y1="0" x2="300" y2="225" />
+          </g>
+          {/* elephant 1 (top-down) + detection box */}
+          <g fill={W}>
+            <ellipse cx="120" cy="120" rx="26" ry="15" /><ellipse cx="120" cy="103" rx="15" ry="11" />
+            <path d="M108 100 q-12 -6 -16 4" stroke={W} strokeWidth="3" fill="none" />
+            <ellipse cx="103" cy="112" rx="6" ry="9" /><ellipse cx="137" cy="112" rx="6" ry="9" />
+          </g>
+          <g stroke={accent} strokeWidth="2" fill="none"><rect x="86" y="86" width="70" height="54" rx="3" /></g>
+          <rect x="86" y="76" width="42" height="12" rx="2" fill={accent} /><text x="90" y="85" fontSize="8" fontFamily="monospace" fill="#08110f">ELE 0.96</text>
+          {/* elephant 2 smaller */}
+          <g fill={W} opacity="0.9">
+            <ellipse cx="278" cy="150" rx="20" ry="12" /><ellipse cx="278" cy="137" rx="11" ry="8" />
+            <path d="M269 135 q-9 -5 -13 3" stroke={W} strokeWidth="2.5" fill="none" />
+          </g>
+          <g stroke={accent} strokeWidth="2" fill="none"><rect x="252" y="122" width="54" height="44" rx="3" /></g>
+          <rect x="252" y="112" width="40" height="12" rx="2" fill={accent} /><text x="256" y="121" fontSize="8" fontFamily="monospace" fill="#08110f">ELE 0.91</text>
+          {/* drone top-right */}
+          <g transform="translate(330,26)" stroke={W} strokeWidth="2" fill="none">
+            <rect x="-10" y="-6" width="20" height="12" rx="2" fill={W} /><circle cx="0" cy="0" r="3.5" fill={accent} />
+            <line x1="-10" y1="-6" x2="-20" y2="-14" /><line x1="10" y1="-6" x2="20" y2="-14" />
+            <line x1="-10" y1="6" x2="-20" y2="14" /><line x1="10" y1="6" x2="20" y2="14" />
+            <circle cx="-20" cy="-14" r="3" fill={W} /><circle cx="20" cy="-14" r="3" fill={W} />
+            <circle cx="-20" cy="14" r="3" fill={W} /><circle cx="20" cy="14" r="3" fill={W} />
+          </g>
+          {/* scan line */}
+          <rect x="0" y="0" width="400" height="2.5" fill={accent} opacity="0.7">
+            <animate attributeName="y" values="15;208;15" dur="4s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.75;0.25;0.75" dur="4s" repeatCount="indefinite" />
+          </rect>
+        </>
+      )
+    /* AI benchmarking: aerial tile with mixed detections (correct/flagged/missed) + platform bar chart */
+    case 'aibench':
+      return (
+        <>
+          <g stroke={Wf} strokeWidth="1">
+            <line x1="0" y1="56" x2="260" y2="56" /><line x1="0" y1="112" x2="260" y2="112" /><line x1="0" y1="168" x2="260" y2="168" />
+            <line x1="86" y1="0" x2="86" y2="225" /><line x1="172" y1="0" x2="172" y2="225" />
+          </g>
+          {/* detections */}
+          <circle cx="55" cy="70" r="9" fill={W} /><rect x="40" y="55" width="30" height="30" rx="3" fill="none" stroke="#4ade80" strokeWidth="2" />
+          <text x="40" y="52" fontSize="7" fontFamily="monospace" fill="#4ade80">✓ 0.94</text>
+          <circle cx="140" cy="120" r="8" fill={W} /><rect x="125" y="105" width="30" height="30" rx="3" fill="none" stroke={accent} strokeWidth="2" />
+          <text x="125" y="102" fontSize="7" fontFamily="monospace" fill={accent}>? 0.61</text>
+          <circle cx="70" cy="165" r="7" fill={W} opacity="0.55" /><rect x="56" y="151" width="28" height="28" rx="3" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="4 3" />
+          <text x="56" y="148" fontSize="7" fontFamily="monospace" fill="#f87171">missed</text>
+          {/* platform bar chart on right */}
+          <g transform="translate(280,30)">
+            <text x="0" y="0" fontSize="8" fontFamily="monospace" fill={Wm}>recall %</text>
+            <line x1="0" y1="8" x2="0" y2="150" stroke={Wm} strokeWidth="1" /><line x1="0" y1="150" x2="95" y2="150" stroke={Wm} strokeWidth="1" />
+            <rect x="12" y="70" width="16" height="80" fill={W} opacity="0.5" /><rect x="38" y="45" width="16" height="105" fill={accent} />
+            <rect x="64" y="95" width="16" height="55" fill={W} opacity="0.5" />
+            <text x="34" y="40" fontSize="7" fontFamily="monospace" fill={accent}>best</text>
+          </g>
+        </>
+      )
+    /* Trainer-of-Trainers: cascade from one trainer to trainees to community + elephant */
+    case 'hecx': {
+      const person = (x: number, y: number, r: number, o = 1) => (
+        <g fill={W} opacity={o}><circle cx={x} cy={y} r={r} /><path d={`M${x - r * 1.7} ${y + r * 3.4} q${r * 1.7} -${r * 1.6} ${r * 3.4} 0 l0 ${r * 1.2} h-${r * 3.4} Z`} /></g>
+      )
+      return (
+        <>
+          <g stroke={accent} strokeWidth="1.5" opacity="0.6">
+            <line x1="200" y1="70" x2="120" y2="110" /><line x1="200" y1="70" x2="280" y2="110" />
+            <line x1="120" y1="128" x2="80" y2="158" /><line x1="120" y1="128" x2="150" y2="158" />
+            <line x1="280" y1="128" x2="250" y2="158" /><line x1="280" y1="128" x2="320" y2="158" />
+          </g>
+          {person(200, 52, 12)}
+          {person(120, 108, 9)}
+          {person(280, 108, 9)}
+          {person(70, 158, 6, 0.75)}{person(150, 158, 6, 0.75)}{person(250, 158, 6, 0.75)}{person(330, 158, 6, 0.75)}
+          {/* elephant silhouette bottom-left */}
+          <g fill={accent} opacity="0.5" transform="translate(24,178)">
+            <ellipse cx="20" cy="14" rx="20" ry="12" /><path d="M2 14 q-10 -2 -12 6" stroke={accent} strokeWidth="3" fill="none" />
+            <rect x="8" y="22" width="4" height="12" rx="1" /><rect x="18" y="22" width="4" height="12" rx="1" /><rect x="28" y="22" width="4" height="12" rx="1" />
+          </g>
+        </>
+      )
+    }
+    /* RNA-seq: DNA helix + volcano plot */
+    case 'rnaseq':
+      return (
+        <>
+          {/* DNA helix left */}
+          <g transform="translate(70,0)">
+            <path d="M0 20 C40 45 -40 70 0 95 C40 120 -40 145 0 170 C40 195 -40 210 0 210" stroke={accent} strokeWidth="2.5" fill="none" />
+            <path d="M40 20 C0 45 80 70 40 95 C0 120 80 145 40 170 C0 195 80 210 40 210" stroke={W} strokeWidth="2.5" fill="none" />
+            <g stroke={Wm} strokeWidth="1.5">
+              <line x1="6" y1="32" x2="34" y2="32" /><line x1="0" y1="58" x2="40" y2="58" /><line x1="6" y1="84" x2="34" y2="84" />
+              <line x1="6" y1="120" x2="34" y2="120" /><line x1="0" y1="146" x2="40" y2="146" /><line x1="6" y1="172" x2="34" y2="172" />
+            </g>
+            <circle cx="20" cy="95" r="5" fill="#f87171" /><text x="30" y="93" fontSize="7" fontFamily="monospace" fill="#f87171">SNP</text>
+          </g>
+          {/* volcano plot right */}
+          <g transform="translate(190,20)">
+            <rect x="0" y="0" width="185" height="185" rx="4" fill="rgba(0,0,0,0.25)" />
+            <line x1="20" y1="160" x2="170" y2="160" stroke={Wm} strokeWidth="1" /><line x1="20" y1="20" x2="20" y2="160" stroke={Wm} strokeWidth="1" />
+            <line x1="95" y1="20" x2="95" y2="160" stroke={Wf} strokeWidth="1" strokeDasharray="3 3" /><line x1="20" y1="70" x2="170" y2="70" stroke={Wf} strokeWidth="1" strokeDasharray="3 3" />
+            {/* grey non-sig */}
+            <g fill="rgba(200,200,200,0.4)"><circle cx="80" cy="120" r="3" /><circle cx="100" cy="110" r="3" /><circle cx="92" cy="130" r="3" /><circle cx="105" cy="125" r="3" /><circle cx="86" cy="105" r="3" /></g>
+            {/* up-regulated red */}
+            <g fill="#f87171"><circle cx="150" cy="45" r="4" /><circle cx="140" cy="55" r="3.5" /><circle cx="158" cy="38" r="4" /><circle cx="145" cy="62" r="3" /></g>
+            {/* down-regulated blue */}
+            <g fill="#60a5fa"><circle cx="42" cy="45" r="4" /><circle cx="34" cy="55" r="3.5" /><circle cx="48" cy="60" r="3" /><circle cx="30" cy="40" r="4" /></g>
+            <rect x="60" y="4" width="50" height="14" rx="3" fill={accent} /><text x="85" y="14" fontSize="8" fontFamily="monospace" textAnchor="middle" fill="#08110f">DESeq2</text>
+          </g>
+        </>
+      )
+    default:
+      return <text x="200" y="125" fontSize="58" textAnchor="middle" dominantBaseline="central">◆</text>
+  }
+}
+
 function CaseVisual({ c }: { c: CaseStudy }) {
+  if (c.image) {
+    return (
+      <div className="case-visual">
+        <img src={c.image} alt={c.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </div>
+    )
+  }
   return (
-    <div className="case-visual" style={{ background: `linear-gradient(135deg, ${c.color1}, #0d0d0d)` }}>
+    <div className="case-visual" style={{ background: `linear-gradient(140deg, ${c.color1}, #0c0c0c)` }}>
       <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g stroke="rgba(255,255,255,0.10)" strokeWidth="1" strokeDasharray="6 8">
-          <line x1="-20" y1="40" x2="420" y2="120" /><line x1="-20" y1="100" x2="420" y2="180" />
+        <g stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="6 8">
+          <line x1="-20" y1="30" x2="420" y2="110" /><line x1="-20" y1="200" x2="420" y2="120" />
         </g>
-        <circle cx="340" cy="50" r="3" fill={c.color2} /><circle cx="80" cy="160" r="3" fill={c.color2} />
-        <text x="200" y="125" fontSize="58" textAnchor="middle" dominantBaseline="central">{c.emoji}</text>
+        {caseArt(c.slug, c.color2)}
       </svg>
     </div>
   )
