@@ -5,6 +5,7 @@ import {
   type CaseStudy,
 } from './data'
 import ParticlePortrait from './ParticlePortrait'
+import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom'
 
 /* ─── FORMSPREE: paste your endpoint here to enable real email sending.
    Create a free form at https://formspree.io → copy the URL (e.g.
@@ -28,10 +29,15 @@ function catClass(cat: string) {
 }
 
 /* ════════════ NAV ════════════ */
+const NAV_LINKS: [string, string][] = [
+  ['/', 'Home'], ['/work', 'Work'], ['/experience', 'Experience'],
+  ['/about', 'About'], ['/skills', 'Skills'], ['/writing', 'Writing'], ['/contact', 'Contact'],
+]
+
 function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('hero')
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -39,32 +45,16 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    const ids = ['hero', 'work', 'experience', 'about', 'skills', 'writing', 'contact']
-    const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id) }),
-      { threshold: 0.4 }
-    )
-    ids.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el) })
-    return () => obs.disconnect()
-  }, [])
-
-  const go = (id: string) => {
-    setOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
-  const links: [string, string][] = [['hero', 'Home'], ['work', 'Work'], ['experience', 'Experience'], ['about', 'About'], ['skills', 'Skills'], ['writing', 'Writing'], ['contact', 'Contact']]
-
   return (
-    <nav id="nav" className={scrolled ? 'scrolled' : ''}>
+    <nav id="nav" className={scrolled || pathname !== '/' ? 'scrolled' : ''}>
       <div className="nav-inner">
-        <a className="nav-logo" onClick={() => go('hero')} style={{ cursor: 'pointer' }}>Gliday <span>Yuka</span></a>
-        <div className={`nav-links${open ? ' open' : ''}`}>
-          {links.map(([id, label]) => (
-            <a key={id} className={active === id ? 'active' : ''} onClick={() => go(id)}>{label}</a>
+        <NavLink to="/" className="nav-logo">Gliday <span>Yuka</span></NavLink>
+        <div className={`nav-links${open ? ' open' : ''}`} onClick={() => setOpen(false)}>
+          {NAV_LINKS.map(([to, label]) => (
+            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>{label}</NavLink>
           ))}
           <span className="nav-divider" />
-          <a className="btn btn-primary" style={{ padding: '8px 16px' }} onClick={() => go('contact')}>Say hi ↗</a>
+          <NavLink to="/contact" className="btn btn-primary" style={{ padding: '8px 16px' }}>Say hi ↗</NavLink>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle theme">
@@ -79,6 +69,7 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
 
 /* ════════════ HERO ════════════ */
 function Hero() {
+  const navigate = useNavigate()
   return (
     <section id="hero">
       <svg className="hero-motif" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -109,8 +100,8 @@ function Hero() {
         <p className="hero-intro">I lead aerial survey modernisation at Save the Elephants and build reproducible pipelines that connect lab science, field conservation, and machine-learning-assisted monitoring. Dual M.Sc. in Biotechnology &amp; Zoology — grounded in East African conservation, built for global research.</p>
         <div className="hero-availability"><span className="avail-dot" /> Open to PhD positions, research collaborations &amp; consulting</div>
         <div className="hero-cta">
-          <a className="btn btn-primary" onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })} style={{ cursor: 'pointer' }}>See selected work →</a>
-          <a className="btn btn-ghost" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} style={{ cursor: 'pointer' }}>Reach out ↗</a>
+          <a className="btn btn-primary" onClick={() => navigate('/work')} style={{ cursor: 'pointer' }}>See selected work →</a>
+          <a className="btn btn-ghost" onClick={() => navigate('/contact')} style={{ cursor: 'pointer' }}>Reach out ↗</a>
         </div>
         <div className="hero-meta">
           <span><i className="wp" /> Save the Elephants — Lead, Aerial Survey Modernisation</span>
@@ -671,21 +662,41 @@ function Marquee() {
   )
 }
 
-/* ════════════ APP ════════════ */
-export default function App() {
-  const [theme, setTheme] = useState<string>(() => localStorage.getItem('theme') || 'dark')
+/* ════════════ PAGES ════════════ */
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Proof />
+      <Services />
+      <Impact />
+      <Marquee />
+    </>
+  )
+}
+
+function WorkPage() {
   const [activeCase, setActiveCase] = useState<CaseStudy | null>(null)
-  const [loading, setLoading] = useState(true)
+  return (
+    <div className="subpage">
+      <Work onOpen={setActiveCase} />
+      {activeCase && <CaseDetail c={activeCase} onClose={() => setActiveCase(null)} />}
+    </div>
+  )
+}
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
-  }, [theme])
+const ExperiencePage = () => <div className="subpage"><Experience /></div>
+const AboutPage = () => <div className="subpage"><About /><Recognition /></div>
+const SkillsPage = () => <div className="subpage"><Skills /></div>
+const WritingPage = () => <div className="subpage"><Writing /></div>
+const ContactPage = () => <div className="subpage"><Contact /></div>
 
-  /* Scroll-reveal: fade + rise cards/headers as they enter view.
-     Safe — only activates once JS marks <html> reveal-ready, so no-JS keeps content visible. */
+/* Per-route effects: scroll to top + (re)wire the scroll-reveal animation. */
+function RouteEffects() {
+  const { pathname } = useLocation()
   useEffect(() => {
-    const sel = '.section-title, .section-intro, .do-card, .case-card, .skill-group, .tl-item, .rec-col, .pub-item, .proof-item'
+    window.scrollTo(0, 0)
+    const sel = '.section-title, .section-intro, .do-card, .case-card, .skill-group, .tl-item, .rec-col, .pub-item, .proof-item, .impact-item'
     const els = Array.from(document.querySelectorAll<HTMLElement>(sel))
     if (!els.length) return
     document.documentElement.classList.add('reveal-ready')
@@ -701,30 +712,40 @@ export default function App() {
       entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target) }
       })
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' })
     els.forEach(el => obs.observe(el))
     return () => obs.disconnect()
-  }, [])
+  }, [pathname])
+  return null
+}
+
+/* ════════════ APP ════════════ */
+export default function App() {
+  const [theme, setTheme] = useState<string>(() => localStorage.getItem('theme') || 'dark')
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('theme', theme)
+  }, [theme])
 
   return (
     <>
       {loading && <Preloader onDone={() => setLoading(false)} />}
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar theme={theme} toggleTheme={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))} />
+      <RouteEffects />
       <main id="main">
-        <Hero />
-        <Proof />
-        <Services />
-        <Impact />
-        <Marquee />
-        <Work onOpen={setActiveCase} />
-        {activeCase && <CaseDetail c={activeCase} onClose={() => setActiveCase(null)} />}
-        <Experience />
-        <About />
-        <Skills />
-        <Recognition />
-        <Writing />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/experience" element={<ExperiencePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/writing" element={<WritingPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
       </main>
       <Footer />
     </>

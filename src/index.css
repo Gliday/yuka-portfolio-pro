@@ -46,6 +46,9 @@ img { max-width:100%; display:block; }
 .wrap { max-width:var(--maxw); margin:0 auto; padding:0 var(--sp-5); }
 .section { padding:var(--sp-9) 0; position:relative; }
 .section-alt { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+/* Sub-pages (no hero above) need clearance below the fixed nav */
+.subpage { padding-top:72px; min-height:70vh; }
+.subpage > .section:first-child, .subpage > .section-alt:first-child { padding-top:var(--sp-7); }
 
 h1,h2,h3,h4 { font-family:var(--font-heading); font-weight:500; line-height:1.15; }
 .mono { font-family:var(--font-mono); }

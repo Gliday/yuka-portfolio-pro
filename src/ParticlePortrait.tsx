@@ -58,8 +58,8 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       const px = mobile ? (W - pw) / 2 : W - pw - Math.min(30, W * 0.03)
       const py = mobile ? H - ph : (H - ph) / 2 + H * 0.03
 
-      // Sample a downscaled copy
-      const sw = 190
+      // Sample a downscaled copy (higher res = finer facial detail)
+      const sw = 250
       const sh = Math.max(1, Math.round(sw / ar))
       const oc = document.createElement('canvas')
       oc.width = sw; oc.height = sh
@@ -71,17 +71,18 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       // Count opaque pixels to pick a step that lands near the budget
       let opaque = 0
       for (let i = 3; i < data.length; i += 4) if (data[i] > 70) opaque++
-      const budget = mobile ? 3000 : 6500
+      const budget = mobile ? 6000 : 14000
       const step = Math.max(1, Math.round(Math.sqrt(opaque / budget)))
 
-      // Brighten dark tones so the portrait reads on the near-black hero bg.
-      const boost = (v: number) => (Math.min(255, Math.max(v * 1.55, 46)) | 0) & 0xF0
+      // Gently lift dark tones (so the portrait reads on the near-black bg) while
+      // keeping fine tonal detail — finer quantisation (&0xF8 = 32 levels/channel).
+      const boost = (v: number) => (Math.min(255, Math.max(v * 1.32, 36)) | 0) & 0xF8
 
       const arr: P[] = []
       for (let y = 0; y < sh; y += step) {
         for (let x = 0; x < sw; x += step) {
           const i = (y * sw + x) * 4
-          if (data[i + 3] < 70) continue
+          if (data[i + 3] < 60) continue
           arr.push({
             tx: px + (x / sw) * pw,
             ty: py + (y / sh) * ph,
@@ -89,7 +90,7 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
             y: reduce ? py + (y / sh) * ph : Math.random() * H,
             vx: 0, vy: 0,
             col: `rgb(${boost(data[i])},${boost(data[i + 1])},${boost(data[i + 2])})`,
-            sz: 1.5 + Math.random() * 1.1,
+            sz: 1 + Math.random() * 0.8,
             ph: Math.random() * Math.PI * 2,
           })
         }
@@ -108,16 +109,16 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       let cur = ''
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
-        const tx = p.tx + (reduce ? 0 : Math.sin(t * 0.0011 + p.ph) * 0.7)
-        const ty = p.ty + (reduce ? 0 : Math.cos(t * 0.0013 + p.ph) * 0.7)
+        const tx = p.tx + (reduce ? 0 : Math.sin(t * 0.001 + p.ph) * 0.4)
+        const ty = p.ty + (reduce ? 0 : Math.cos(t * 0.0012 + p.ph) * 0.4)
         if (reduce) { p.x = tx; p.y = ty }
         else {
           const dx = p.x - mouse.x, dy = p.y - mouse.y
           const d2 = dx * dx + dy * dy
-          if (d2 < 10000) { const d = Math.sqrt(d2) || 1; const f = (1 - d / 100) * 3.4; p.vx += (dx / d) * f; p.vy += (dy / d) * f }
-          p.vx += (tx - p.x) * 0.055
-          p.vy += (ty - p.y) * 0.055
-          p.vx *= 0.86; p.vy *= 0.86
+          if (d2 < 9000) { const d = Math.sqrt(d2) || 1; const f = (1 - d / 95) * 3; p.vx += (dx / d) * f; p.vy += (dy / d) * f }
+          p.vx += (tx - p.x) * 0.075
+          p.vy += (ty - p.y) * 0.075
+          p.vx *= 0.84; p.vy *= 0.84
           p.x += p.vx; p.y += p.vy
         }
         if (p.col !== cur) { ctx!.fillStyle = p.col; cur = p.col }
