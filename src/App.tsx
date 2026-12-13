@@ -628,10 +628,51 @@ function Footer() {
   )
 }
 
+/* ════════════ PRELOADER ════════════ */
+function Preloader({ onDone }: { onDone: () => void }) {
+  const [n, setN] = useState(0)
+  const [done, setDone] = useState(false)
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const dur = reduce ? 200 : 1900
+    let raf = 0, start = 0
+    const tick = (t: number) => {
+      if (!start) start = t
+      const p = Math.min((t - start) / dur, 1)
+      setN(Math.floor(p * 100))
+      if (p < 1) raf = requestAnimationFrame(tick)
+      else { setDone(true); setTimeout(onDone, 650) }
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [onDone])
+  return (
+    <div className={`preloader${done ? ' done' : ''}`}>
+      <div className="pre-top">Gliday Yuka Luvonga <b>· Conservation Technologist</b></div>
+      <div className="pre-count">{String(n).padStart(3, '0')}<span>%</span></div>
+      <div className="pre-bar"><i style={{ transform: `scaleX(${n / 100})` }} /></div>
+    </div>
+  )
+}
+
+/* ════════════ MARQUEE ════════════ */
+function Marquee() {
+  const items = ['Wildlife Survey Technology', 'AI-Enabled Monitoring', 'Bioinformatics', 'Conservation Data Systems', 'Training & M&E', 'Reproducible Science']
+  const full = [...items, ...items]
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        {full.map((t, i) => <span className="marquee-item" key={i}>{t}</span>)}
+      </div>
+    </div>
+  )
+}
+
 /* ════════════ APP ════════════ */
 export default function App() {
   const [theme, setTheme] = useState<string>(() => localStorage.getItem('theme') || 'dark')
   const [activeCase, setActiveCase] = useState<CaseStudy | null>(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -664,6 +705,7 @@ export default function App() {
 
   return (
     <>
+      {loading && <Preloader onDone={() => setLoading(false)} />}
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar theme={theme} toggleTheme={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))} />
       <main id="main">
@@ -671,6 +713,7 @@ export default function App() {
         <Proof />
         <Services />
         <Impact />
+        <Marquee />
         <Work onOpen={setActiveCase} />
         {activeCase && <CaseDetail c={activeCase} onClose={() => setActiveCase(null)} />}
         <Experience />
