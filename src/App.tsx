@@ -4,6 +4,7 @@ import {
   AWARDS, CERTIFICATIONS, MEMBERSHIPS, ACTIVITIES, IMPACT, TOOLKIT,
   type CaseStudy,
 } from './data'
+import ParticlePortrait from './ParticlePortrait'
 
 /* ─── FORMSPREE: paste your endpoint here to enable real email sending.
    Create a free form at https://formspree.io → copy the URL (e.g.
@@ -98,6 +99,8 @@ function Hero() {
           <circle cx="1180" cy="452" r="3.5" /><circle cx="540" cy="430" r="3" />
         </g>
       </svg>
+
+      <ParticlePortrait />
 
       <div className="wrap hero-content">
         <p className="hero-eyebrow">Conservation Technologist · Research Scientist</p>
