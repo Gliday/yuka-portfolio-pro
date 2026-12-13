@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   CASES, SKILLS, ABOUT_BIO, COPY, EXPERIENCE,
-  AWARDS, CERTIFICATIONS, MEMBERSHIPS, ACTIVITIES,
+  AWARDS, CERTIFICATIONS, MEMBERSHIPS, ACTIVITIES, IMPACT, TOOLKIT,
   type CaseStudy,
 } from './data'
 
@@ -171,6 +171,27 @@ function Services() {
             <h3>Training, M&amp;E &amp; Impact</h3>
             <p>Trainer-of-Trainers for human–elephant coexistence with aligned M&amp;E and donor-ready reporting — capacity that holds across cohorts.</p>
           </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ════════════ IMPACT STRIP ════════════ */
+function Impact() {
+  return (
+    <section className="section section-alt" id="impact">
+      <div className="wrap">
+        <span className="eyebrow"><span className="dot" />Impact</span>
+        <h2 className="section-title">Evidence, not <em>adjectives</em></h2>
+        <p className="section-intro">Real figures from the field — the numbers that moved decisions at Save the Elephants.</p>
+        <div className="impact-grid">
+          {IMPACT.map((m, i) => (
+            <div className="impact-item" key={i}>
+              <span className="impact-value">{m.value}</span>
+              <span className="impact-label">{m.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -368,7 +389,7 @@ function CaseDetail({ c, onClose }: { c: CaseStudy; onClose: () => void }) {
         <div className="cd-block"><h4>Role</h4><p>{c.role}</p></div>
         <div className="cd-block"><h4>Approach &amp; Methods</h4><ul>{c.approach.map((a, i) => <li key={i}>{a}</li>)}</ul></div>
         <div className="cd-block"><h4>Deliverables</h4><ul>{c.deliverables.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
-        <div className="cd-block"><h4>Results &amp; Impact <span style={{ color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>— highlighted figures are placeholders to replace with your real numbers</span></h4><ul className="cd-results">{c.results.map((r, i) => <li key={i}>{renderPlaceholders(r)}</li>)}</ul></div>
+        <div className="cd-block"><h4>Results &amp; Impact</h4><ul className="cd-results">{c.results.map((r, i) => <li key={i}>{renderPlaceholders(r)}</li>)}</ul></div>
         <div className="cd-block"><h4>Challenges &amp; Learnings</h4><p>{c.challenges}</p></div>
         <div className="cd-block"><h4>Next Steps</h4><p>{c.nextSteps}</p></div>
       </div>
@@ -496,6 +517,10 @@ function Skills() {
               <div className="tags">{s.items.map(it => <span className="tag" key={it}>{it}</span>)}</div>
             </div>
           ))}
+        </div>
+        <div className="toolkit-row">
+          <span className="toolkit-label">Technical toolkit</span>
+          <div className="toolkit-chips">{TOOLKIT.map(t => <span className="toolkit-chip" key={t}>{t}</span>)}</div>
         </div>
       </div>
     </section>
@@ -645,6 +670,7 @@ export default function App() {
         <Hero />
         <Proof />
         <Services />
+        <Impact />
         <Work onOpen={setActiveCase} />
         {activeCase && <CaseDetail c={activeCase} onClose={() => setActiveCase(null)} />}
         <Experience />

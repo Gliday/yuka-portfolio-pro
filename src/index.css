@@ -200,6 +200,20 @@ h1,h2,h3,h4 { font-family:var(--font-heading); font-weight:500; line-height:1.15
 .rec-col li strong { font-family:var(--font-body); font-size:.9rem; font-weight:600; line-height:1.35; }
 .rec-col li span { color:var(--text-muted); font-size:.8rem; }
 
+/* Impact strip */
+.impact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--sp-5); margin-top:var(--sp-7); }
+.impact-item { padding:var(--sp-5); border:1px solid var(--border); border-radius:var(--radius); background:var(--glass); backdrop-filter:blur(12px); display:flex; flex-direction:column; gap:var(--sp-3); transition:var(--transition); }
+.impact-item:hover { border-color:color-mix(in srgb,var(--accent) 45%,var(--border)); box-shadow:var(--glow); transform:translateY(-4px); }
+.impact-value { font-family:var(--font-heading); font-size:clamp(1.8rem,3.2vw,2.6rem); line-height:1; color:var(--accent); text-shadow:var(--glow); }
+.impact-label { font-size:.86rem; color:var(--text-muted); line-height:1.5; }
+
+/* Toolkit row */
+.toolkit-row { margin-top:var(--sp-7); padding-top:var(--sp-6); border-top:1px solid var(--border); }
+.toolkit-label { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:var(--sp-4); }
+.toolkit-chips { display:flex; flex-wrap:wrap; gap:var(--sp-2); }
+.toolkit-chip { font-family:var(--font-mono); font-size:.8rem; padding:6px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--glass); transition:var(--transition); }
+.toolkit-chip:hover { border-color:var(--accent); color:var(--accent); box-shadow:var(--glow); }
+
 /* Skills */
 .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:var(--sp-5); margin-top:var(--sp-7); }
 .skill-group { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:var(--sp-5); }

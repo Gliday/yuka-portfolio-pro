@@ -45,12 +45,12 @@ export const CASES: CaseStudy[] = [
       "SOPs and training materials enabling the workflow to scale and transfer.",
     ],
     results: [
-      "Established a permanent, reviewable image archive for surveys that previously left no re-examinable record — making counts auditable and defensible to donors and government partners.",
-      "Processed and structured an estimated [~12 TB] of aerial imagery across [~8] survey flights into a query-ready pipeline.",
-      "Reduced estimated double-/under-counting error vs manual observation by [~20–30%] in benchmark comparisons.",
-      "Cut per-image processing time by [~40%] via AI-assisted detection with human review.",
-      "Benchmarked [~3–4] detection platforms, producing a vendor-neutral recommendation.",
-      "Improved metadata completeness to [~95%] of images with full flight/GPS/block tagging.",
+      "Produced the trial evidence now driving reform: manual observers missed 27% of elephants, 33% of buffalo and 57% of giraffes versus the camera-based count — the case for moving to OCC.",
+      "Co-authored STE's 2026 Aerial Survey Reform brief, moving OCC with AI-assisted processing from trial toward the emerging regional standard.",
+      "Built and own STE's terabyte-scale aerial imagery pipeline — collection, structure, metadata and QA — making survey datasets analysis-ready for ML.",
+      "Ran OCC field trials in Tsavo and Samburu with QGIS transect layout and DEM-based altitude planning, and specified the camera-pod configuration for STE's Savannah Craft.",
+      "Delivered a bulk-image annotated training set, a human-in-the-loop annotation tool, and the project KPI dashboards used for donor reporting.",
+      "Trained KWS, WRTI and TAWIRI officers in OCC workflows, seeding adoption beyond STE.",
     ],
     challenges: "Managing terabyte-scale imagery in a field-based East African context surfaced real constraints around storage, bandwidth, and backup — pipeline design must account for limited connectivity. Off-the-shelf models didn't transfer cleanly to local wildlife, confirming human-in-the-loop is essential. Change management mattered as much as technology: shifting experienced teams from a trusted manual tradition required clear SOPs and demonstrating defensibility. Metadata discipline at capture is the single highest-leverage QA investment.",
     nextSteps: "Extend the validated OCC pipeline to additional blocks and seasons for a longitudinal archive; move from benchmarking to a production human-in-the-loop ML counting workflow with locally validated models; formalise coverage and uncertainty reporting so figures ship with auditable confidence; and package SOPs for transfer to partner organisations across East Africa.",
@@ -81,13 +81,12 @@ export const CASES: CaseStudy[] = [
       "Adoption recommendation memo with known failure modes and a phased rollout suggestion.",
     ],
     results: [
-      "Established STE's first independent, reproducible benchmark for aerial-imagery AI — replacing vendor-reported accuracy with figures measured on STE's own imagery.",
-      "Evaluated [~4–6 platforms] end-to-end against [~3,000–5,000 annotated images] spanning [~8–12 species].",
-      "Best platform hit [~90% recall] on low-density animals but dropped to [~65–70%] in dense herds — directly shaping human-review thresholds.",
-      "Human-in-the-loop workflow cut analyst counting time by [~50–60%] vs fully manual photo-counting.",
-      "Quantified species-confusion patterns so teams knew which counts needed closer review.",
-      "Produced a cost-per-survey comparison showing [~30–40%] processing-cost variation across platforms.",
-      "Recommendation adopted as the basis for STE's next-phase platform decision.",
+      "Delivered STE's first independent, reproducible benchmark of photo-annotation and species-ID platforms — scored against real survey imagery rather than vendor datasets.",
+      "Benchmarked to a clear operational bar — 85–95% detection with under 10% false positives — and delivered the accuracy-and-cost recommendation adopted by senior management.",
+      "Trained staff on AI adoption and advised individual departments on fit-for-purpose tools across the organisation.",
+      "Designed the human-in-the-loop annotation workflow and confidence thresholds that keep a verified human in the loop for final counts.",
+      "Built reproducible scoring in R and Python (Conda) so the benchmark can be re-run as platforms ship new models.",
+      "Mapped each platform's failure modes — dense herds, look-alike species — so survey teams knew exactly which counts needed review.",
     ],
     challenges: "No platform performed uniformly well — the real deliverable was a map of where each one breaks, not a single 'winner'. Dense herd aggregations were hardest across the board, confirming human-in-the-loop is non-negotiable for now. Vendor-reported figures proved poorly comparable to STE imagery. Building credible ground-truth was itself labour-intensive. Key learning: defining criteria from field constraints first surfaced deal-breakers pure accuracy metrics would have hidden.",
     nextSteps: "Re-run the benchmark as platforms ship updates and expand ground-truth coverage; use captured corrections to fine-tune detection on STE imagery targeting the dense-herd failure mode; pilot the recommended platform on a live survey to validate throughput and cost; and integrate accepted counts into Power BI / Tableau dashboards to close the loop from imagery to decision-ready figures.",
@@ -118,12 +117,12 @@ export const CASES: CaseStudy[] = [
       "Cohort comparison summaries used to refine modules and brief leadership and donors.",
     ],
     results: [
-      "Created a single field-ready ToT package replacing ad-hoc delivery with a standardised, repeatable system across the Tsavo HECx program.",
-      "Trained and certified [~30 community trainers and scouts] across [~5 cohorts], reaching an estimated [~600 farmers and community members].",
-      "Lifted average pre-to-post assessment scores by [~35 percentage points] across cohorts.",
-      "Improved delivery consistency — facilitation rubric spread converged from [~25%] between best/worst sessions to [under ~10%].",
-      "Post-training follow-ups confirmed correct field application in [~80% of sampled sites].",
-      "Gave leadership and donors auditable, cohort-level evidence of quality and reach instead of attendance counts alone.",
+      "Delivered 10+ Training-of-Trainers cohorts on human–elephant coexistence across Kenya and 8 further countries.",
+      "Trained KWS, WRTI and TAWIRI officers, and co-developed the STE research internship programme alongside conservation agriculture, beehive monitoring and Tsavo Schools education work.",
+      "Standardised scattered workshops into one field-ready ToT package with aligned curriculum, facilitation and M&E.",
+      "Captured training and follow-up data in Survey123, giving leadership and donors auditable, cohort-level evidence of reach and quality.",
+      "Built pre/post knowledge checks and facilitation rubrics that surface weak modules and drive consistency across cohorts.",
+      "Converted post-training feedback into program improvements that increased delivery consistency across cohorts.",
     ],
     challenges: "Translating expert-led, intuition-heavy field training into a script a newly trained local facilitator could deliver faithfully was harder than expected; early drafts over-assumed prior knowledge. Building M&E field teams would actually use meant ruthlessly simplifying instruments for offline, mobile, low-connectivity conditions. The biggest learning: consistency is an iterative product, not a one-time design. Multilingual delivery and varying literacy required demonstration-first, low-text facilitation.",
     nextSteps: "Extend the standardised package to additional HECx landscapes beyond Tsavo and localise for language and literacy; move follow-up data into a live Power BI dashboard for continuous monitoring; add longer-horizon outcome tracking linking training to actual conflict-incident reduction; and formalise a refresher and re-certification cycle.",
@@ -154,12 +153,12 @@ export const CASES: CaseStudy[] = [
       "Analysis documentation enabling independent reproduction and peer review.",
     ],
     results: [
-      "Delivered a fully reproducible pipeline regenerating the complete analysis from raw counts in a single run [~100% of figures/tables script-generated, 0 manual edits].",
-      "Surfaced a shortlist of candidate genes and pathways, narrowing the experimental search space [~25–40 significant DE genes at FDR<0.05; ~6–10 enriched pathways].",
-      "Cut evidence-synthesis time through structured biocuration [~150 papers screened, ~60 curated; triage time reduced ~40%].",
-      "Caught and resolved data-quality issues at QC before they could bias conclusions [~1–2 problematic samples flagged].",
-      "Strengthened reproducibility: a collaborator re-ran the analysis independently and reached identical results.",
-      "Complemented this with 10+ peer reviews on PreReview, reinforcing a scrutiny-ready standard.",
+      "Delivered a fully reproducible pipeline that regenerates every QC, differential-expression and enrichment output from raw counts in a single run — no manual steps.",
+      "Surfaced a defensible shortlist of candidate genes and enriched pathways, narrowing the experimental search space for the team.",
+      "Accelerated evidence synthesis through structured literature biocuration and pathway analysis for target evaluation.",
+      "Caught data-quality issues at the QC stage — via PCA and sample-correlation checks — before they could bias downstream conclusions.",
+      "Documented environment, thresholds and methods so a collaborator could independently reproduce the results.",
+      "Reinforced a scrutiny-ready standard with 10+ open peer reviews on PreReview.",
     ],
     challenges: "Working hybrid and remote across time zones meant analysis decisions had to be self-documenting — I leaned hard into written methods notes and reproducible scripts, which became a strength. Epilepsy transcriptomics involves subtle effect sizes and noisy signals, so I learned to resist over-interpreting borderline results and let conservative FDR control do its job. QC is not a formality — upfront PCA and correlation checks repeatedly caught issues that would have corrupted downstream enrichment. Biocuration taught me that synthesis is itself a methodology.",
     nextSteps: "Extend the pipeline into a parameterised, portable workflow (an nf-core/rnaseq-style front end feeding DESeq2) to ingest new datasets — including public GEO/SRA re-analyses — with minimal reconfiguration; add automated parameterised Quarto reporting per run; link the curated evidence table to DE outputs in a small dashboard; and transfer this auditable discipline directly into conservation genomics and AI-assisted monitoring at Save the Elephants.",
@@ -167,12 +166,12 @@ export const CASES: CaseStudy[] = [
 ]
 
 export const SKILLS = [
-  { group: 'Conservation Technology & Aerial Surveys', items: ['Oblique camera counts (OCC)', 'Survey workflow design & standardisation', 'QA/QC for TB-scale imagery', 'Census accuracy & auditability'] },
+  { group: 'Conservation Technology & Aerial Surveys', items: ['Oblique camera counts (OCC)', 'Transect & DEM-based flight planning', 'Camera-pod & settings configuration', 'QA/QC & SOP development', 'Census accuracy & auditability'] },
   { group: 'AI, ML & Computer Vision', items: ['Detection & counting workflows', 'AI platform evaluation & benchmarking', 'Human-in-the-loop annotation', 'Dataset curation & ground-truthing'] },
-  { group: 'Bioinformatics & Computational Biology', items: ['RNA-seq / DESeq2', 'Differential expression', 'Pathway & enrichment analysis', 'Reproducible pipelines (R, Conda)'] },
+  { group: 'Bioinformatics & Population Genetics', items: ['RNA-seq / DESeq2', 'Variant calling, filtering & QC', 'Relatedness & paternity assignment', 'Population structure & diversity', 'Metabarcoding & pathway analysis'] },
   { group: 'Molecular Biology & Lab Methods', items: ['PCR & DNA extraction', 'Metabarcoding (diet analysis)', 'SNP / paternity genetics', 'In-vitro bioaccessibility'] },
   { group: 'Data Analysis, Visualisation & Reporting', items: ['R', 'Python (Conda)', 'Julia', 'Power BI', 'Tableau', 'Donor-facing reporting'] },
-  { group: 'GIS & Field Data Systems', items: ['ArcGIS', 'Survey123 workflows', 'Field data collection & logistics'] },
+  { group: 'GIS & Field Data Systems', items: ['ArcGIS & QGIS', 'Survey123 mobile collection', 'EarthRanger', 'DEM & transect layout', 'Field logistics & 4×4 operations'] },
   { group: 'Training, M&E & Program Delivery', items: ['Trainer-of-Trainers (ToT)', 'M&E system design', 'Multi-stakeholder engagement', 'Field logistics & coordination'] },
   { group: 'Research Writing & Open Science', items: ['Manuscripts, figures & reviews', '10+ PreReview peer reviews', 'ORCID-listed publications', 'Reproducible documentation'] },
 ]
@@ -203,19 +202,24 @@ export interface Role {
 /* Full professional history (most recent first) */
 export const EXPERIENCE: Role[] = [
   {
-    org: 'Save the Elephants (STE)', title: 'Wildlife Survey Technology & Research Officer',
-    location: 'Nairobi / Tsavo, Kenya', dates: 'Mar 2024 – Present', tag: 'Conservation Tech',
-    note: 'Lead for aerial survey modernisation — camera-based + AI-assisted census on TB-scale imagery, plus HECx Trainer-of-Trainers and cross-functional conservation projects.',
+    org: 'Save the Elephants (STE)', title: 'Wildlife Survey Technology & Research Officer · Project Officer, Aerial Survey Reform',
+    location: 'Voi / Nairobi, Kenya', dates: 'Mar 2024 – Present', tag: 'Conservation Tech',
+    note: 'Lead officer on STE’s Aerial Survey Reform — camera-based OCC + AI-assisted census on TB-scale imagery, field trials in Tsavo and Samburu, AI platform benchmarking, HECx Trainer-of-Trainers across 9 countries, and molecular / genomics analysis.',
   },
   {
-    org: 'Shamba AI', title: 'Founder / Research Officer',
+    org: 'Shamba AI', title: 'Founder / Research Lead',
     location: 'Nairobi, Kenya', dates: 'Feb 2024 – Present', tag: 'AgriTech',
-    note: 'Built an AI-enabled agriculture concept for climate-smart decision-making and yield improvement; prototyped ML/data workflows from field requirements.',
+    note: 'Building an AI-enabled agriculture platform for smallholder farmers in East Africa — climate-smart advisory and yield decision support; prototyped data/ML workflows from field needs.',
   },
   {
-    org: 'NETA Discovery', title: 'Research Assistant (Hybrid)',
+    org: 'NETA Discovery', title: 'Research Assistant (Remote)',
     location: 'Sydney, Australia', dates: 'Mar 2024 – Jan 2026', tag: 'Bioinformatics',
-    note: 'Analysed RNA-seq datasets in R (DESeq2) and supported literature biocuration / pathway analysis for epilepsy research.',
+    note: 'Analysed bulk RNA-seq datasets in R (DESeq2) and delivered differential-expression results, figures and interpretation; carried out literature biocuration and pathway analysis for epilepsy target evaluation.',
+  },
+  {
+    org: 'ASAPbio', title: 'Community & Communications Fellow (Volunteer)',
+    location: 'Remote', dates: 'Mar 2024 – Nov 2024', tag: 'Open Science',
+    note: 'Designed open-science resources and workshops advancing preprint literacy, research communication and community knowledge-sharing.',
   },
   {
     org: 'Punjabi University Patiala', title: 'Research Apprentice',
@@ -237,10 +241,17 @@ export const EXPERIENCE: Role[] = [
     location: 'Amritsar, India', dates: 'Oct 2019 – Apr 2021', tag: 'Teaching',
     note: 'Supported zoology / genetics lab practicals and entomology / nematology activities, improving lab readiness and data capture.',
   },
+  {
+    org: 'KEMRI (Kenya Medical Research Institute)', title: 'Undergraduate Research Intern',
+    location: 'Mbagathi, Nairobi, Kenya', dates: 'Jul 2017 – Sep 2017', tag: 'Lab Research',
+    note: 'Supported PCR-based HIV drug-resistance research and antimicrobial-resistance study activities at KEMRI HQ.',
+  },
 ]
 
 export const AWARDS = [
+  { title: 'ASAPbio PreReview Peer Review Fellowship', detail: '2024 cohort — open science & preprint review' },
   { title: 'Indian Government Scholarship (ICCR)', detail: 'For M.Sc. Biotechnology (2021–2023), Punjabi University, India' },
+  { title: 'Study in India (SII) Fellowship', detail: 'Ministry of Education, India — M.Sc. Zoology (2019–2021)' },
   { title: "Dean's Roll of Honour", detail: 'Best graduating student, B.Sc. Biology — Pwani University, Kenya' },
 ]
 
@@ -261,3 +272,13 @@ export const ACTIVITIES = [
   { title: 'Pioneer Member — Science Journal Club', detail: 'Pwani University · 2017–2018' },
   { title: 'BOG Biology & Maths teacher', detail: 'Mugunga High School' },
 ]
+
+/* Headline impact metrics (all from the CV — real, verifiable) */
+export const IMPACT = [
+  { value: '27 / 33 / 57%', label: 'of elephants / buffalo / giraffes missed by manual counts — the evidence for OCC' },
+  { value: 'TB-scale', label: 'aerial imagery pipeline built & owned at Save the Elephants' },
+  { value: '9 countries', label: '10+ Trainer-of-Trainers cohorts on human–elephant coexistence' },
+  { value: '85–95%', label: 'AI detection target (<10% false positives) benchmarked & adopted' },
+]
+
+export const TOOLKIT = ['R', 'Python', 'Julia', 'DESeq2', 'ArcGIS', 'QGIS', 'Survey123', 'EarthRanger', 'Power BI', 'Tableau', 'SurveyScope', 'ExifTool', 'GitHub', 'Microsoft Office']
