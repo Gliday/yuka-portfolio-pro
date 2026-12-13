@@ -14,7 +14,7 @@ interface P {
   ph: number               // drift phase
 }
 
-export default function ParticlePortrait({ src = '/hero-portrait.png' }: { src?: string }) {
+export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}hero-portrait.png` }: { src?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
