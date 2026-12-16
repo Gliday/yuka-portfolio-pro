@@ -100,28 +100,32 @@ h1,h2,h3,h4 { font-family:var(--font-heading); font-weight:500; line-height:1.15
 #hero { min-height:100vh; display:flex; align-items:center; position:relative; overflow:hidden; }
 .hero-motif { position:absolute; inset:0; z-index:0; pointer-events:none; }
 .hero-particles { position:absolute; inset:0; z-index:1; pointer-events:none; }
-@media (min-width:760px) {
-  .hero-particles { -webkit-mask-image:linear-gradient(90deg, transparent 1%, #000 30%); mask-image:linear-gradient(90deg, transparent 1%, #000 30%); }
-}
-@media (max-width:759px) {
-  .hero-particles { opacity:.42; }
-}
-.hero-content { position:relative; z-index:2; max-width:640px; padding-top:var(--sp-8); }
+@media (max-width:900px) { .hero-particles { opacity:.5; } }
 
-/* Interactive globe widget (lower-left of hero) */
-.globe-widget { position:absolute; left:var(--sp-7); bottom:var(--sp-7); z-index:3; display:flex; align-items:center; gap:var(--sp-4); cursor:pointer; }
-.globe-canvas { display:block; filter:drop-shadow(0 0 10px rgba(0,0,0,.4)); }
-.globe-label { display:flex; flex-direction:column; gap:3px; opacity:0; transform:translateX(-8px); transition:opacity .45s ease, transform .45s ease; pointer-events:none; }
-.globe-widget:hover .globe-label { opacity:1; transform:none; }
+/* Right-side hero content block (reference layout: portrait centre, text right) */
+.hero-right { position:absolute; right:max(var(--sp-8), 4vw); top:50%; transform:translateY(-50%); z-index:2; max-width:420px; text-align:left; }
+
+/* Interactive globe widget — centred on the left */
+.globe-widget { position:absolute; left:max(var(--sp-7), 3vw); top:50%; transform:translateY(-50%); z-index:3; display:flex; align-items:center; gap:var(--sp-4); cursor:pointer; }
+.globe-canvas { display:block; filter:drop-shadow(0 0 12px rgba(0,0,0,.5)); }
+.globe-label { display:flex; flex-direction:column; gap:3px; }
 .globe-loc { font-family:var(--font-mono); font-size:.82rem; color:var(--text); letter-spacing:.02em; }
 .globe-loc b { color:var(--accent); font-weight:500; }
 .globe-sub { font-family:var(--font-mono); font-size:.68rem; color:var(--text-muted); letter-spacing:.04em; }
-@media (max-width:759px) { .globe-widget { left:var(--sp-5); bottom:var(--sp-5); transform:scale(.82); transform-origin:left bottom; } }
-.hero-eyebrow { font-family:var(--font-mono); font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:var(--sp-5); display:flex; align-items:center; gap:var(--sp-3); }
-.hero-eyebrow::before { content:''; width:40px; height:1px; background:var(--accent); }
-.hero h1 { font-size:clamp(2.4rem,6vw,4.6rem); letter-spacing:-0.02em; margin-bottom:var(--sp-5); max-width:16ch; }
+
+.hero-eyebrow { font-family:var(--font-mono); font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:var(--sp-4); display:flex; align-items:center; gap:var(--sp-3); }
+.hero-eyebrow::before { content:''; width:30px; height:1px; background:var(--accent); }
+.hero h1 { font-size:clamp(2rem,3.2vw,3.1rem); letter-spacing:-0.02em; margin-bottom:var(--sp-5); line-height:1.08; }
 .hero h1 .ink { color:var(--accent); font-style:italic; }
-.hero-secondary { font-size:clamp(1.05rem,2vw,1.4rem); color:var(--text-muted); font-family:var(--font-heading); font-style:italic; max-width:36ch; margin-bottom:var(--sp-6); }
+.hero-secondary { font-size:clamp(1rem,1.5vw,1.18rem); color:var(--text-muted); font-family:var(--font-heading); font-style:italic; margin-bottom:var(--sp-6); line-height:1.5; }
+
+/* Stack on smaller screens */
+@media (max-width:900px) {
+  .hero-right { position:static; transform:none; max-width:none; margin:0 auto; padding:118px var(--sp-5) 0; text-align:center; }
+  .hero-right .hero-eyebrow, .hero-right .hero-cta { justify-content:center; }
+  .hero-right .hero-eyebrow::before { display:none; }
+  .globe-widget { left:var(--sp-5); bottom:var(--sp-5); top:auto; transform:scale(.85); transform-origin:left bottom; }
+}
 .hero-intro { font-size:.98rem; color:var(--text-muted); max-width:56ch; line-height:1.75; margin-bottom:var(--sp-5); }
 .hero-availability { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:.74rem; color:var(--text-muted); border:1px solid var(--border); border-radius:999px; padding:6px 14px; margin-bottom:var(--sp-6); }
 .hero-availability .avail-dot { width:8px; height:8px; border-radius:50%; background:var(--signal-amber); animation:pulse 2s ease-in-out infinite; }

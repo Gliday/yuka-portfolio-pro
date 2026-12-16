@@ -59,13 +59,14 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       const mobile = W < 760
       const ar = img.naturalWidth / img.naturalHeight
 
-      let ph = H * (mobile ? 0.7 : 0.94)
+      // Centred portrait (reference-style)
+      let ph = H * (mobile ? 0.62 : 0.86)
       let pw = ph * ar
-      const maxW = W * (mobile ? 0.92 : 0.64)
+      const maxW = W * (mobile ? 0.9 : 0.46)
       if (pw > maxW) { pw = maxW; ph = pw / ar }
       rect.pw = pw; rect.ph = ph
-      rect.px = mobile ? (W - pw) / 2 : W - pw - Math.min(24, W * 0.025)
-      rect.py = mobile ? H - ph : (H - ph) / 2 + H * 0.02
+      rect.px = (W - pw) / 2
+      rect.py = (H - ph) / 2 + H * 0.02
 
       const sw = 250
       const sh = Math.max(1, Math.round(sw / ar))
@@ -80,7 +81,13 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       for (let i = 3; i < data.length; i += 4) if (data[i] > 70) opaque++
       const budget = mobile ? 7000 : 16000
       const step = Math.max(1, Math.round(Math.sqrt(opaque / budget)))
-      const boost = (v: number) => (Math.min(255, Math.max(v * 1.32, 36)) | 0) & 0xF8
+      // White/grey stipple: particle lightness tracks the photo's luminance so the
+      // figure reads clearly on black (reference look). True colour returns in the HD spotlight.
+      const tone = (r: number, g: number, b: number) => {
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b
+        const L = (Math.min(255, Math.max(90, lum * 0.55 + 90)) | 0) & 0xF8
+        return `rgb(${L},${L},${Math.max(0, L - 6)})`
+      }
 
       const arr: P[] = []
       for (let y = 0; y < sh; y += step) {
@@ -93,8 +100,8 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
             x: reduce ? rect.px + (x / sw) * pw : Math.random() * W,
             y: reduce ? rect.py + (y / sh) * ph : Math.random() * H,
             vx: 0, vy: 0,
-            col: `rgb(${boost(data[i])},${boost(data[i + 1])},${boost(data[i + 2])})`,
-            sz: 1.3 + Math.random() * 1.0,
+            col: tone(data[i], data[i + 1], data[i + 2]),
+            sz: 1.2 + Math.random() * 0.9,
             ph: Math.random() * Math.PI * 2,
           })
         }
@@ -123,9 +130,13 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
         const ty = p.ty + (reduce ? 0 : Math.cos(t * 0.0012 + p.ph) * 0.4)
         if (reduce) { p.x = tx; p.y = ty }
         else {
-          p.vx += (tx - p.x) * 0.075
-          p.vy += (ty - p.y) * 0.075
-          p.vx *= 0.84; p.vy *= 0.84
+          // particles flow away from the cursor (reference-style), clearing a space
+          const dx = p.x - mouse.x, dy = p.y - mouse.y
+          const d2 = dx * dx + dy * dy
+          if (d2 < 16000) { const d = Math.sqrt(d2) || 1; const f = (1 - d / 126) * 3.4; p.vx += (dx / d) * f; p.vy += (dy / d) * f }
+          p.vx += (tx - p.x) * 0.062
+          p.vy += (ty - p.y) * 0.062
+          p.vx *= 0.85; p.vy *= 0.85
           p.x += p.vx; p.y += p.vy
         }
         if (p.col !== cur) { ctx!.fillStyle = p.col; cur = p.col }

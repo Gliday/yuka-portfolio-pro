@@ -94,20 +94,14 @@ function Hero() {
 
       <ParticlePortrait />
 
-      <div className="wrap hero-content">
+      <div className="hero-right">
         <p className="hero-eyebrow">Conservation Technologist · Research Scientist</p>
-        <h1>Bridging field ecology, biotechnology, and <span className="ink">AI-enabled data systems</span>.</h1>
-        <p className="hero-secondary">For wildlife monitoring and molecular research impact — turning terabyte-scale field data into scalable, auditable, decision-ready systems across East Africa.</p>
-        <p className="hero-intro">I lead aerial survey modernisation at Save the Elephants and build reproducible pipelines that connect lab science, field conservation, and machine-learning-assisted monitoring. Dual M.Sc. in Biotechnology &amp; Zoology — grounded in East African conservation, built for global research.</p>
-        <div className="hero-availability"><span className="avail-dot" /> Open to PhD positions, research collaborations &amp; consulting</div>
+        <h1>Field ecology, biotechnology &amp; <span className="ink">AI-ready data systems</span>.</h1>
+        <p className="hero-secondary">Terabyte-scale field data turned into scalable, auditable, decision-ready systems across East Africa.</p>
+        <div className="hero-availability"><span className="avail-dot" /> Open to PhD, research &amp; consulting</div>
         <div className="hero-cta">
           <a className="btn btn-primary" onClick={() => navigate('/work')} style={{ cursor: 'pointer' }}>See selected work →</a>
           <a className="btn btn-ghost" onClick={() => navigate('/contact')} style={{ cursor: 'pointer' }}>Reach out ↗</a>
-        </div>
-        <div className="hero-meta">
-          <span><i className="wp" /> Save the Elephants — Lead, Aerial Survey Modernisation</span>
-          <span><i className="wp" /> Nairobi / Tsavo, Kenya</span>
-          <span><i className="wp" /> Dual M.Sc. · Biotechnology &amp; Zoology</span>
         </div>
       </div>
 
