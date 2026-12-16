@@ -10,7 +10,7 @@
 
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
   --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
-  --radius-sm:4px; --radius:8px; --maxw:1140px;
+  --radius-sm:4px; --radius:8px; --maxw:1280px;
   --transition: 0.25s cubic-bezier(.4,0,.2,1);
 }
 
@@ -101,12 +101,22 @@ h1,h2,h3,h4 { font-family:var(--font-heading); font-weight:500; line-height:1.15
 .hero-motif { position:absolute; inset:0; z-index:0; pointer-events:none; }
 .hero-particles { position:absolute; inset:0; z-index:1; pointer-events:none; }
 @media (min-width:760px) {
-  .hero-particles { -webkit-mask-image:linear-gradient(90deg, transparent 4%, transparent 26%, #000 46%); mask-image:linear-gradient(90deg, transparent 4%, transparent 26%, #000 46%); }
+  .hero-particles { -webkit-mask-image:linear-gradient(90deg, transparent 1%, #000 30%); mask-image:linear-gradient(90deg, transparent 1%, #000 30%); }
 }
 @media (max-width:759px) {
-  .hero-particles { opacity:.4; }
+  .hero-particles { opacity:.42; }
 }
-.hero-content { position:relative; z-index:2; max-width:920px; padding-top:var(--sp-8); }
+.hero-content { position:relative; z-index:2; max-width:640px; padding-top:var(--sp-8); }
+
+/* Interactive globe widget (lower-left of hero) */
+.globe-widget { position:absolute; left:var(--sp-7); bottom:var(--sp-7); z-index:3; display:flex; align-items:center; gap:var(--sp-4); cursor:pointer; }
+.globe-canvas { display:block; filter:drop-shadow(0 0 10px rgba(0,0,0,.4)); }
+.globe-label { display:flex; flex-direction:column; gap:3px; opacity:0; transform:translateX(-8px); transition:opacity .45s ease, transform .45s ease; pointer-events:none; }
+.globe-widget:hover .globe-label { opacity:1; transform:none; }
+.globe-loc { font-family:var(--font-mono); font-size:.82rem; color:var(--text); letter-spacing:.02em; }
+.globe-loc b { color:var(--accent); font-weight:500; }
+.globe-sub { font-family:var(--font-mono); font-size:.68rem; color:var(--text-muted); letter-spacing:.04em; }
+@media (max-width:759px) { .globe-widget { left:var(--sp-5); bottom:var(--sp-5); transform:scale(.82); transform-origin:left bottom; } }
 .hero-eyebrow { font-family:var(--font-mono); font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:var(--sp-5); display:flex; align-items:center; gap:var(--sp-3); }
 .hero-eyebrow::before { content:''; width:40px; height:1px; background:var(--accent); }
 .hero h1 { font-size:clamp(2.4rem,6vw,4.6rem); letter-spacing:-0.02em; margin-bottom:var(--sp-5); max-width:16ch; }

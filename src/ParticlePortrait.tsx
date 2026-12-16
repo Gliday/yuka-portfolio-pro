@@ -1,17 +1,16 @@
 import { useEffect, useRef } from 'react'
 
-/* Renders an image as a field of colored particles behind the hero.
-   Particles assemble on load, drift gently, and scatter away from the cursor.
-   Pure canvas — works on GitHub Pages, no WebGL. pointer-events:none so it
-   never blocks the text above it. */
+/* Image rendered as a field of colour particles, with an HD "spotlight":
+   move the cursor over it and the sharp underlying photo resolves in a soft
+   circle that follows the mouse. Pure canvas — GitHub Pages friendly. */
 
 interface P {
-  tx: number; ty: number   // target position (where the image pixel sits)
-  x: number; y: number     // current position
+  tx: number; ty: number
+  x: number; y: number
   vx: number; vy: number
-  col: string              // quantized colour (sorted to minimise fillStyle churn)
+  col: string
   sz: number
-  ph: number               // drift phase
+  ph: number
 }
 
 export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}hero-portrait.png` }: { src?: string }) {
@@ -28,6 +27,8 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
     let particles: P[] = []
     let W = 0, H = 0, dpr = 1
     let t0 = 0
+    let revealR = 0                 // current reveal radius (eases toward target)
+    const rect = { px: 0, py: 0, pw: 0, ph: 0 }
     const mouse = { x: -9999, y: -9999 }
     const img = new Image()
 
@@ -50,15 +51,14 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       const mobile = W < 760
       const ar = img.naturalWidth / img.naturalHeight
 
-      // Display rectangle for the portrait
-      let ph = H * (mobile ? 0.66 : 0.9)
+      let ph = H * (mobile ? 0.7 : 0.94)
       let pw = ph * ar
-      const maxW = W * (mobile ? 0.92 : 0.6)
+      const maxW = W * (mobile ? 0.92 : 0.64)
       if (pw > maxW) { pw = maxW; ph = pw / ar }
-      const px = mobile ? (W - pw) / 2 : W - pw - Math.min(30, W * 0.03)
-      const py = mobile ? H - ph : (H - ph) / 2 + H * 0.03
+      rect.pw = pw; rect.ph = ph
+      rect.px = mobile ? (W - pw) / 2 : W - pw - Math.min(24, W * 0.025)
+      rect.py = mobile ? H - ph : (H - ph) / 2 + H * 0.02
 
-      // Sample a downscaled copy (higher res = finer facial detail)
       const sw = 250
       const sh = Math.max(1, Math.round(sw / ar))
       const oc = document.createElement('canvas')
@@ -68,14 +68,10 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       octx.drawImage(img, 0, 0, sw, sh)
       const data = octx.getImageData(0, 0, sw, sh).data
 
-      // Count opaque pixels to pick a step that lands near the budget
       let opaque = 0
       for (let i = 3; i < data.length; i += 4) if (data[i] > 70) opaque++
-      const budget = mobile ? 6000 : 14000
+      const budget = mobile ? 7000 : 16000
       const step = Math.max(1, Math.round(Math.sqrt(opaque / budget)))
-
-      // Gently lift dark tones (so the portrait reads on the near-black bg) while
-      // keeping fine tonal detail — finer quantisation (&0xF8 = 32 levels/channel).
       const boost = (v: number) => (Math.min(255, Math.max(v * 1.32, 36)) | 0) & 0xF8
 
       const arr: P[] = []
@@ -84,18 +80,17 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
           const i = (y * sw + x) * 4
           if (data[i + 3] < 60) continue
           arr.push({
-            tx: px + (x / sw) * pw,
-            ty: py + (y / sh) * ph,
-            x: reduce ? px + (x / sw) * pw : Math.random() * W,
-            y: reduce ? py + (y / sh) * ph : Math.random() * H,
+            tx: rect.px + (x / sw) * pw,
+            ty: rect.py + (y / sh) * ph,
+            x: reduce ? rect.px + (x / sw) * pw : Math.random() * W,
+            y: reduce ? rect.py + (y / sh) * ph : Math.random() * H,
             vx: 0, vy: 0,
             col: `rgb(${boost(data[i])},${boost(data[i + 1])},${boost(data[i + 2])})`,
-            sz: 1 + Math.random() * 0.8,
+            sz: 1.3 + Math.random() * 1.0,
             ph: Math.random() * Math.PI * 2,
           })
         }
       }
-      // Sort by colour so we change fillStyle rarely
       arr.sort((a, b) => (a.col < b.col ? -1 : a.col > b.col ? 1 : 0))
       particles = arr
       t0 = 0
@@ -106,6 +101,13 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       const elapsed = (t - t0) / 1000
       const ease = 1 - Math.pow(1 - Math.min(elapsed / 1.5, 1), 3)
       ctx!.clearRect(0, 0, W, H)
+
+      // revealR is the 0..1 HD-photo crossfade amount (eased while hovering the portrait)
+      const over = !reduce && mouse.x > rect.px - 10 && mouse.x < rect.px + rect.pw + 10 &&
+                   mouse.y > rect.py - 10 && mouse.y < rect.py + rect.ph + 10
+      revealR += ((over ? 1 : 0) - revealR) * 0.09
+      const pAlpha = 0.96 * (0.25 + 0.75 * ease) * (1 - 0.8 * revealR)
+
       let cur = ''
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
@@ -115,15 +117,20 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
         else {
           const dx = p.x - mouse.x, dy = p.y - mouse.y
           const d2 = dx * dx + dy * dy
-          if (d2 < 9000) { const d = Math.sqrt(d2) || 1; const f = (1 - d / 95) * 3; p.vx += (dx / d) * f; p.vy += (dy / d) * f }
+          if (d2 < 7000 && revealR < 0.25) { const d = Math.sqrt(d2) || 1; const f = (1 - d / 84) * 2.2; p.vx += (dx / d) * f; p.vy += (dy / d) * f }
           p.vx += (tx - p.x) * 0.075
           p.vy += (ty - p.y) * 0.075
           p.vx *= 0.84; p.vy *= 0.84
           p.x += p.vx; p.y += p.vy
         }
         if (p.col !== cur) { ctx!.fillStyle = p.col; cur = p.col }
-        ctx!.globalAlpha = 0.96 * (0.25 + 0.75 * ease)
+        ctx!.globalAlpha = pAlpha
         ctx!.fillRect(p.x, p.y, p.sz, p.sz)
+      }
+      // Fade the sharp HD photo in over the particles while hovering
+      if (revealR > 0.01) {
+        ctx!.globalAlpha = revealR
+        ctx!.drawImage(img, rect.px, rect.py, rect.pw, rect.ph)
       }
       ctx!.globalAlpha = 1
       if (!reduce) raf = requestAnimationFrame(frame)

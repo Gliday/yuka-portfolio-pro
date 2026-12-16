@@ -5,6 +5,7 @@ import {
   type CaseStudy,
 } from './data'
 import ParticlePortrait from './ParticlePortrait'
+import Globe from './Globe'
 import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom'
 
 /* ─── FORMSPREE: paste your endpoint here to enable real email sending.
@@ -109,6 +110,8 @@ function Hero() {
           <span><i className="wp" /> Dual M.Sc. · Biotechnology &amp; Zoology</span>
         </div>
       </div>
+
+      <Globe />
 
       <div className="scroll-hint"><span>Scroll</span><span className="line" /></div>
     </section>
