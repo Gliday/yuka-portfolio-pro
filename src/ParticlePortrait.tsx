@@ -22,6 +22,7 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#25D6C4'
 
     let raf = 0
     let particles: P[] = []
@@ -31,6 +32,11 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
     const rect = { px: 0, py: 0, pw: 0, ph: 0 }
     const mouse = { x: -9999, y: -9999 }
     const img = new Image()
+
+    // Offscreen tile for the soft HD spotlight (fixed size, reused each frame)
+    const MAXD = 300
+    const rc = document.createElement('canvas')
+    const rctx = rc.getContext('2d')
 
     function layout() {
       const parent = canvas!.parentElement
@@ -43,6 +49,8 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       canvas!.style.width = W + 'px'
       canvas!.style.height = H + 'px'
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
+      rc.width = Math.floor(MAXD * dpr); rc.height = rc.width
+      if (rctx) rctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       build()
     }
 
@@ -102,11 +110,11 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
       const ease = 1 - Math.pow(1 - Math.min(elapsed / 1.5, 1), 3)
       ctx!.clearRect(0, 0, W, H)
 
-      // revealR is the 0..1 HD-photo crossfade amount (eased while hovering the portrait)
-      const over = !reduce && mouse.x > rect.px - 10 && mouse.x < rect.px + rect.pw + 10 &&
-                   mouse.y > rect.py - 10 && mouse.y < rect.py + rect.ph + 10
-      revealR += ((over ? 1 : 0) - revealR) * 0.09
-      const pAlpha = 0.96 * (0.25 + 0.75 * ease) * (1 - 0.8 * revealR)
+      // revealR = current spotlight radius (eases toward a target while hovering the portrait)
+      const over = !reduce && mouse.x > rect.px - 8 && mouse.x < rect.px + rect.pw + 8 &&
+                   mouse.y > rect.py - 8 && mouse.y < rect.py + rect.ph + 8
+      revealR += ((over ? 120 : 0) - revealR) * 0.16
+      const pAlpha = 0.96 * (0.25 + 0.75 * ease)
 
       let cur = ''
       for (let i = 0; i < particles.length; i++) {
@@ -115,9 +123,6 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
         const ty = p.ty + (reduce ? 0 : Math.cos(t * 0.0012 + p.ph) * 0.4)
         if (reduce) { p.x = tx; p.y = ty }
         else {
-          const dx = p.x - mouse.x, dy = p.y - mouse.y
-          const d2 = dx * dx + dy * dy
-          if (d2 < 7000 && revealR < 0.25) { const d = Math.sqrt(d2) || 1; const f = (1 - d / 84) * 2.2; p.vx += (dx / d) * f; p.vy += (dy / d) * f }
           p.vx += (tx - p.x) * 0.075
           p.vy += (ty - p.y) * 0.075
           p.vx *= 0.84; p.vy *= 0.84
@@ -127,10 +132,26 @@ export default function ParticlePortrait({ src = `${import.meta.env.BASE_URL}her
         ctx!.globalAlpha = pAlpha
         ctx!.fillRect(p.x, p.y, p.sz, p.sz)
       }
-      // Fade the sharp HD photo in over the particles while hovering
-      if (revealR > 0.01) {
-        ctx!.globalAlpha = revealR
-        ctx!.drawImage(img, rect.px, rect.py, rect.pw, rect.ph)
+      // Soft HD spotlight: only the circle under the cursor resolves to the sharp photo
+      if (revealR > 2 && rctx) {
+        const c = MAXD / 2
+        rctx.clearRect(0, 0, MAXD, MAXD)
+        rctx.globalCompositeOperation = 'source-over'
+        rctx.drawImage(img, rect.px - (mouse.x - c), rect.py - (mouse.y - c), rect.pw, rect.ph)
+        rctx.globalCompositeOperation = 'destination-in'
+        const g = rctx.createRadialGradient(c, c, revealR * 0.72, c, c, revealR)
+        g.addColorStop(0, 'rgba(0,0,0,1)')
+        g.addColorStop(1, 'rgba(0,0,0,0)')
+        rctx.fillStyle = g
+        rctx.fillRect(0, 0, MAXD, MAXD)
+        rctx.globalCompositeOperation = 'source-over'
+        ctx!.globalAlpha = 1
+        ctx!.drawImage(rc, mouse.x - c, mouse.y - c, MAXD, MAXD)
+        // lens ring so the HD "window" is clearly visible
+        ctx!.globalAlpha = Math.min(1, revealR / 110) * 0.45
+        ctx!.strokeStyle = accentColor
+        ctx!.lineWidth = 1.5
+        ctx!.beginPath(); ctx!.arc(mouse.x, mouse.y, revealR * 0.9, 0, Math.PI * 2); ctx!.stroke()
       }
       ctx!.globalAlpha = 1
       if (!reduce) raf = requestAnimationFrame(frame)
